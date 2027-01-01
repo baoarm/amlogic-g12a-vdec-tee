@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0
+// Copyright (C) 2027 baoarm & Claude
 // nap goi video_ucode.bin (da ky) vao TEE, y het libtee_load_video_fw.so cua ROM: TA VideoFW, lenh 0
 #include <stdio.h>
 #include <stdlib.h>

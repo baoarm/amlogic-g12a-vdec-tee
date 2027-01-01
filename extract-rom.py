@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2027 baoarm & Claude
 """Copy the two signed vendor files this driver needs out of your own ROM into rom/.
 
 usage: extract-rom.py SOURCE

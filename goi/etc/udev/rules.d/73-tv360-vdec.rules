@@ -1,2 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2027 baoarm & Claude
 # meson-vdec: an cac nut khong dung duoc (ma hoa, JPEG, stateless), chi de lai nut giai ma. So 73: sau khi 70-* gan uaccess
 SUBSYSTEM=="video4linux", ATTR{name}=="meson-video-encoder|meson-video-decoder-jpeg|meson-video-decoder-stateless", MODE="0000", GROUP="root", TAG-="uaccess"

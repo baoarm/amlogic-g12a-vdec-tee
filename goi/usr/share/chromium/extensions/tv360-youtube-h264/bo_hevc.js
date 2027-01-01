@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0
+// Copyright (C) 2027 baoarm & Claude
 // Chromium thay box co HEVC phan cung nen bao "phat duoc", nhung bo phat V4L2 cua no khong lam HEVC -> loi.
 // Tra loi "khong" de trang web gui loai khac. (HEVC van chay phan cung trong ffmpeg, mpv.)
 (() => {

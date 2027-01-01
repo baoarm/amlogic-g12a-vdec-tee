@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0
+// Copyright (C) 2027 baoarm & Claude
 // YouTube hoi trinh duyet co phat duoc AV1, VP9 khong qua 3 ham nay -> tra loi "khong", YouTube gui H.264 (toi da 1080p).
 (() => {
   const bo = t => /av01|vp0?9/i.test(t || "");

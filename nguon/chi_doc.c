@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0
+// Copyright (C) 2027 baoarm & Claude
 // LD_PRELOAD cho tee-supplicant: chi cho DOC RPMB, va ghi lai khoi 0 khi noi dung trung y ban vua doc.
 // Cam: nap khoa (1), ghi dia chi khac, ghi noi dung khac, ghi nhieu khoi, moi thu con lai.
 #define _GNU_SOURCE

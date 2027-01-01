@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0
+// Copyright (C) 2027 baoarm & Claude
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2027 baoarm & Claude
 [Unit]
 Description=Giai ma H.264, HEVC, VP9 phan cung qua TEE (TV360)
 After=local-fs.target systemd-modules-load.service systemd-udevd.service sys-kernel-config.mount

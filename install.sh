@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2027 baoarm & Claude
 # usage: sudo sh install.sh [--yes | --remove]
 set -e
 cd "$(dirname "$0")"

@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2027 baoarm & Claude
 # Bat giai ma H.264/HEVC/VP9 phan cung: TEE cua hang giu viec nap firmware video.
 # 1) them node optee vao device tree  2) dua goi firmware ky (lay tu ROM) cho TEE  3) nap driver + module chuyen viec nap sang TEE
 # Loi o buoc nao thi thoat, khong nap driver -> khong co /dev/video0, moi chuong trinh giai ma bang CPU nhu cu.

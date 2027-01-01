@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0
+// Copyright (C) 2027 baoarm & Claude
 // eMMC GIA de thu bo chan: tra khoi 0 gia, khong dung phan cung
 #include <stdarg.h>
 #include <stdint.h>

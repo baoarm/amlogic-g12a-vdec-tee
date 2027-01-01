@@ -54,4 +54,4 @@ Comments and log messages are in Vietnamese.
 
 ## License
 
-GPL-2.0. `nguon/optee_client-4.5.0.tar.gz` is [OP-TEE client](https://github.com/OP-TEE/optee_client), BSD-2-Clause. Not affiliated with Amlogic, SDMC or Libre Computer.
+Copyright (C) 2027 baoarm & Claude. GPL-2.0: you may copy, change and republish this, as long as you keep the copyright and license notices and provide the source. `nguon/optee_client-4.5.0.tar.gz` is [OP-TEE client](https://github.com/OP-TEE/optee_client), BSD-2-Clause. Not affiliated with Amlogic, SDMC or Libre Computer.

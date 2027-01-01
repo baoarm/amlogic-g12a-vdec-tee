@@ -1,4 +1,6 @@
 /dts-v1/;
+// SPDX-License-Identifier: GPL-2.0
+// Copyright (C) 2027 baoarm & Claude
 /plugin/;
 / {
 	fragment@0 {

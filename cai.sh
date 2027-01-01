@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2027 baoarm & Claude
 # Cai giai ma H.264/HEVC/VP9 phan cung. Chay bang root tren box hoac trong chroot dong goi: sh cai.sh [ten kernel]
 set -e
 cd "$(dirname "$0")"; K=${1:-$(uname -r)}; D=/usr/local/lib/tv360-vdec; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT

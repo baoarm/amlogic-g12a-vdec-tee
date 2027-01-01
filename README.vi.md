@@ -25,3 +25,7 @@ systemctl status tv360-vdec
 Gỡ: `sudo sh install.sh --remove`
 
 Giới hạn và cách hoạt động: xem [README tiếng Anh](README.md).
+
+## Giấy phép
+
+Copyright (C) 2027 baoarm & Claude. GPL-2.0: được sao chép, sửa, đăng lại, miễn là giữ nguyên ghi chú bản quyền, giấy phép và kèm mã nguồn.

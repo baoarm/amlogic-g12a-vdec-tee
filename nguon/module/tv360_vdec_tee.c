@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
+// Copyright (C) 2027 baoarm & Claude
 /*
  * meson-vdec + TEE Amlogic (G12A): thay lan Linux tu chep firmware vao bo giai ma bang SMC nho TEE chep
  * (TEE phai co goi video_ucode.bin truoc). Dung ftrace:
@@ -308,4 +309,5 @@ static int __init vao(void)
 module_init(vao);
 module_exit(go);
 MODULE_LICENSE("GPL");
+MODULE_AUTHOR("baoarm & Claude");
 MODULE_DESCRIPTION("meson-vdec nap firmware qua TEE Amlogic (G12A)");
