@@ -7,7 +7,7 @@ Giải mã video H.264, HEVC, VP9 bằng phần cứng trên box Amlogic S905X2 
 ## Đọc trước khi cài
 
 - **Mỗi lần bật máy, TEE ghi lại khối 0 của vùng RPMB trong eMMC với đúng nội dung cũ.** Không có bước này TEE không nhận firmware. Mọi lệnh ghi RPMB khác, kể cả nạp khoá, đều bị chặn.
-- Box đã thay eMMC hoặc SoC nhiều khả năng không dùng được, vì khoá RPMB không khớp.
+- **Box đã thay eMMC hoặc SoC nhiều khả năng không dùng được.** Đã thử một box như vậy: TEE không nhận RPMB, log dịch vụ báo `session 0xf0100003`. Thử RPMB giả lập còn trắng cũng lỗi y hệt vì TEE không tự nạp khoá, nên thay eMMC mới tinh cũng khó có tác dụng. Khi đó video được giải mã bằng CPU.
 - Bước nào lỗi thì driver không nạp, chương trình giải mã bằng CPU như cũ.
 - Repo không kèm file của hãng. Bạn cần 2 file lấy từ ROM của chính box mình.
 

@@ -15,7 +15,7 @@ Tested on: SDMC DV8535 (S905X2, 2 GB), Raspberry Pi OS 13 arm64, kernel `7.4.0-l
 ## Read this first
 
 - **On every boot the TEE rewrites block 0 of the eMMC RPMB area, with the same content.** It does not accept the firmware otherwise. Every other RPMB write, including key programming, is blocked.
-- A box with a replaced eMMC or SoC will probably not work: its RPMB key does not match.
+- **A box with a replaced eMMC or SoC will most likely not work.** We tested one: the TEE rejects its RPMB and the service log shows `session 0xf0100003`. An emulated, empty RPMB fails the same way, because the TEE does not program a key, so a brand-new eMMC is not expected to help. Video is then decoded on the CPU.
 - If any step fails, the driver is not loaded and programs decode on the CPU.
 - No vendor file is included. You need two files from the ROM of your own box.
 
