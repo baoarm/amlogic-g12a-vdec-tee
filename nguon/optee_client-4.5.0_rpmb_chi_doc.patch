@@ -1,0 +1,43 @@
+--- /tmp/claude-1000/s/561390950074/scratchpad/o/optee_client-4.5.0/tee-supplicant/src/rpmb.c	2024-11-29 16:32:41.000000000 +0000
++++ /tmp/claude-1000/s/561390950074/scratchpad/src/optee_client-4.5.0/tee-supplicant/src/rpmb.c	2027-01-01 03:40:05.374999913 +0000
+@@ -785,6 +785,9 @@
+ 	cmd->write_flag = write_flag;
+ }
+ 
++static uint8_t tv360_k0[256];
++static int tv360_co;
++
+ static uint32_t rpmb_data_req(int fd, struct rpmb_data_frame *req_frm,
+ 			      size_t req_nfrm, struct rpmb_data_frame *rsp_frm,
+ 			      size_t rsp_nfrm)
+@@ -796,6 +799,15 @@
+ 	struct mmc_ioc_multi_cmd *mcmd = NULL;
+ 	struct mmc_ioc_cmd *cmd = NULL;
+ 
++	/* TV360: chi doc; chi cho ghi lai khoi 0 voi dung noi dung vua doc */
++	const uint8_t *tv = (const uint8_t *)req_frm;
++	if (!(msg_type == RPMB_MSG_TYPE_REQ_WRITE_COUNTER_VAL_READ || msg_type == RPMB_MSG_TYPE_REQ_AUTH_DATA_READ ||
++	      (msg_type == RPMB_MSG_TYPE_REQ_AUTH_DATA_WRITE && tv360_co && req_nfrm == 1 && !tv[504] && !tv[505] &&
++	       !memcmp(tv + 228, tv360_k0, 256)))) {
++		fprintf(stderr, "CAM loai %u dia chi %u khoi %zu\n", msg_type, tv[504] << 8 | tv[505], req_nfrm);
++		return TEEC_ERROR_ACCESS_DENIED;
++	}
++
+ 	for (i = 1; i < req_nfrm; i++) {
+ 		if (req_frm[i].msg_type != msg_type) {
+ 			EMSG("All request frames shall be of the same type");
+@@ -890,6 +902,14 @@
+ 	if (st < 0)
+ 		res = TEEC_ERROR_GENERIC;
+ 
++	tv = (const uint8_t *)rsp_frm;
++	fprintf(stderr, "RPMB loai %u dia chi %u -> ma %d tra loi %02x%02x ket qua %u so dem %u\n", msg_type, tv[504] << 8 | tv[505], st,
++		tv[510], tv[511], tv[508] << 8 | tv[509], tv[500] << 24 | tv[501] << 16 | tv[502] << 8 | tv[503]);
++	if (!st && msg_type == RPMB_MSG_TYPE_REQ_AUTH_DATA_READ && rsp_nfrm == 1 && tv[510] == 4 && !tv[508] && !tv[509] && !tv[504] && !tv[505]) {
++		memcpy(tv360_k0, tv + 228, 256);
++		tv360_co = 1;
++	}
++
+ out:
+ 	free(mcmd);
+ 

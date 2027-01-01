@@ -1,0 +1,27 @@
+#!/bin/sh
+# Bat giai ma H.264/HEVC/VP9 phan cung: TEE cua hang giu viec nap firmware video.
+# 1) them node optee vao device tree  2) dua goi firmware ky (lay tu ROM) cho TEE  3) nap driver + module chuyen viec nap sang TEE
+# Loi o buoc nao thi thoat, khong nap driver -> khong co /dev/video0, moi chuong trinh giai ma bang CPU nhu cu.
+set -u
+D=/usr/local/lib/tv360-vdec; O=/sys/kernel/config/device-tree/overlays/optee; R=/run/tv360-vdec
+loi() { echo "LOI: $* -> dung CPU"; exit 1; }
+cho() { i=0; until eval "$1"; do i=$((i + 1)); [ $i -lt 30 ] || return 1; sleep 0.1; done; }
+
+modprobe -n tv360_vdec_tee || loi "chua co module tv360_vdec_tee cho kernel nay"
+mkdir -p $R
+if [ ! -e /dev/teepriv0 ]; then
+	mkdir -p $O && cat $D/optee.dtbo > $O/dtbo || loi "khong gan duoc node optee"
+	cho '[ -e /dev/teepriv0 ]' || loi "khong thay TEE"
+fi
+# bo chan RPMB phai dung (thu voi eMMC gia), sai thi khong dung toi RPMB that
+LD_PRELOAD="$D/chi_doc.so $D/thu_cam_gia.so" $D/thu_cam_ghi > $R/thu_cam.log 2>&1 || loi "bo chan ghi RPMB sai"
+B=$(ls /dev/mmcblk?rpmb 2>/dev/null | head -1); [ -n "$B" ] || loi "khong thay RPMB"
+B=${B#/dev/}; B=${B%rpmb}
+LD_PRELOAD=$D/chi_doc.so $D/tsup -l $D/ta -f $R -r "$(cat /sys/block/$B/device/cid)" > $R/tsup.log 2>&1 &
+P=$!; trap 'kill $P 2>/dev/null' EXIT
+cho 'ls -l /proc/$P/fd 2>/dev/null | grep -q teepriv0' || loi "tee-supplicant khong chay"
+timeout 30 $D/nap $D/video_ucode.bin || loi "TEE khong nhan goi firmware"
+# tv360_vdec_tee moc vao ham cua meson_vdec_hevc nen phai nap sau no
+modprobe meson_vdec_core && modprobe meson_vdec_hevc && modprobe tv360_vdec_tee && modprobe -a meson_vdec_h264 meson_vdec_vp9 ||
+	{ rmmod meson_vdec_h264 meson_vdec_vp9 tv360_vdec_tee meson_vdec_hevc meson_vdec_core 2>/dev/null; loi "khong nap duoc driver"; }
+echo "giai ma H.264, HEVC, VP9 phan cung: san sang"

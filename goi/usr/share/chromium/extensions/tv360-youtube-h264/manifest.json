@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "TV360: YouTube H.264",
+  "version": "1.1",
+  "description": "YouTube gui H.264 (box giai ma phan cung moi co hinh; VP9 480p va AV1 phai dung CPU). Cac trang khac: khong nhan HEVC. Xoa thu muc nay de bo.",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*"
+      ],
+      "js": [
+        "chi_h264.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "bo_hevc.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ]
+}
